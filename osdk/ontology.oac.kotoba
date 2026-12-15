@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-crew
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.maritimecrewoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-crew")
+  (:iri-base "https://itonami.cloud/ns/maritime-crew-operations#")
+
+  (class :maritime-crew-operations/SeafarerRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/fullShimei :maritime-crew-operations/kaiinKubetsu :maritime-crew-operations/shusshinKuni :maritime-crew-operations/torokushaBango :maritime-crew-operations/activeVesselId :maritime-crew-operations/lastUpdated])
+    (:invariant "A seafarer must have a unique torokushaBango and at least one active STCW certificate before being assigned to any vessel.")
+    (:meaning "governs"))
+
+  (class :maritime-crew-operations/StcwCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/shoShuBango :maritime-crew-operations/stcwShuRui :maritime-crew-operations/hasseiKaijo :maritime-crew-operations/shikoKigen :maritime-crew-operations/shusshinKuni :maritime-crew-operations/seafarerId])
+    (:invariant "No seafarer may be listed on a vessel manifest if any required STCW certificate has passed its shikoKigen date.")
+    (:meaning "gates"))
+
+  (class :maritime-crew-operations/SafeManningEvidence
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/funeId :maritime-crew-operations/shomeiBiki :maritime-crew-operations/shomeiKaisai :maritime-crew-operations/gokakuStatus :maritime-crew-operations/shouSaishaShu :maritime-crew-operations/lastUpdated])
+    (:invariant "A MurakumoCell may not write to vessel collections unless all associated SafeManningEvidence records have gokakuStatus true.")
+    (:meaning "invariant"))
+
+  (class :maritime-crew-operations/CrewChangeSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/funeId :maritime-crew-operations/koukaiMachi :maritime-crew-operations/koukaiShutsugou :maritime-crew-operations/yoteiKaisuu :maritime-crew-operations/kakuninStatus :maritime-crew-operations/lastUpdated])
+    (:invariant "A CrewChangeSchedule must have koukaiMachi strictly before koukaiShutsugou, and no overlapping schedules for the same funeId.")
+    (:meaning "temporal"))
+
+  (class :maritime-crew-operations/VesselManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/funeId :maritime-crew-operations/voyageId :maritime-crew-operations/saiinSuu :maritime-crew-operations/shukkoKaijo :maritime-crew-operations/shakkoKaitou :maritime-crew-operations/shomeiKubun])
+    (:invariant "A MurakumoCell may only declare effects on collections listed in its shoshoCollection; cross-collection writes are rejected at the cell-plan")
+    (:meaning "ownership"))
+
+  (class :maritime-crew-operations/MurakumoCell
+    (:extends [:kotoba/Resource])
+    (:implements [:maritime-crew-operations/DomainGovernedArtifact])
+    (:primary-key :maritime-crew-operations/entityId)
+    (:required [:maritime-crew-operations/entityId :maritime-crew-operations/cellName :maritime-crew-operations/shoshoCollection :maritime-crew-operations/murakumoNode :maritime-crew-operations/gateCount :maritime-crew-operations/gatesAttested :maritime-crew-operations/plannedEffects])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Executable boundary cell in the murakumo node graph that declares collections, gates, and planned effects."))
+
+  (relation :maritime-crew-operations/seafarerHoldsCertificate
+    (:from :maritime-crew-operations/SeafarerRegistry)
+    (:to :maritime-crew-operations/StcwCertificate)
+    (:foreign-key :maritime-crew-operations/entityId))
+
+  (relation :maritime-crew-operations/vesselHasSafeManning
+    (:from :maritime-crew-operations/VesselManifest)
+    (:to :maritime-crew-operations/SafeManningEvidence)
+    (:foreign-key :maritime-crew-operations/entityId))
+
+  (relation :maritime-crew-operations/crewChangeForVessel
+    (:from :maritime-crew-operations/CrewChangeSchedule)
+    (:to :maritime-crew-operations/VesselManifest)
+    (:foreign-key :maritime-crew-operations/entityId))
+
+  (relation :maritime-crew-operations/murakumoCellGatesSafeManning
+    (:from :maritime-crew-operations/MurakumoCell)
+    (:to :maritime-crew-operations/SafeManningEvidence)
+    (:foreign-key :maritime-crew-operations/entityId))
+
+  (relation :maritime-crew-operations/seafarerAssignedToVoyage
+    (:from :maritime-crew-operations/SeafarerRegistry)
+    (:to :maritime-crew-operations/VesselManifest)
+    (:foreign-key :maritime-crew-operations/entityId))
+
+  (action :maritime-crew-operations/register-seafarer
+    (:target :maritime-crew-operations/SeafarerRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a seafarer registry entry with identity, rank, and certification references."))
+
+  (action :maritime-crew-operations/verify-stcw-expiry
+    (:target :maritime-crew-operations/StcwCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Check certificate validity against current date and flag any approaching or past expiry."))
+
+  (action :maritime-crew-operations/attest-safe-manning
+    (:target :maritime-crew-operations/SafeManningEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record or update safe-manning evidence for a vessel, validating gate requirements."))
+
+  (action :maritime-crew-operations/schedule-crew-change
+    (:target :maritime-crew-operations/CrewChangeSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or modify a crew-change schedule entry with port, timing, and personnel counts."))
+
+  (action :maritime-crew-operations/execute-murakumo-cell
+    (:target :maritime-crew-operations/MurakumoCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluate cell gates and, if all attested, plan and execute the cell's effects."))
+
+  (action :maritime-crew-operations/close-vessel-manifest
+    (:target :maritime-crew-operations/VesselManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize a voyage manifest by recording arrival time and confirming item counts."))
+
+)
