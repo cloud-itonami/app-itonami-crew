@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VesselManifest } from './VesselManifest.js';
+import type { SeafarerRegistry } from './SeafarerRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,53 @@ import type {
 
 export namespace CrewChangeSchedule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crewCountIncoming'
+    | 'crewCountOutgoing'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'funeId'
     | 'governanceStatus'
-    | 'kakuninStatus'
-    | 'koukaiMachi'
-    | 'koukaiShutsugou'
-    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'portOfChange'
+    | 'repositoryAnchorId'
+    | 'scheduledDate'
+    | 'scheduleStatus'
     | 'updatedAt'
     | 'validationDigest'
-    | 'yoteiKaisuu';
+    | 'vesselImoNumber';
 
   export interface Links {
-    readonly crewChanges: VesselManifest.ObjectSet;
+    readonly assignedSeafarers: SeafarerRegistry.ObjectSet;
+    readonly manifest: $SingleLinkAccessor<VesselManifest>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrewCountIncoming'
+     */
+    readonly crewCountIncoming: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrewCountOutgoing'
+     */
+    readonly crewCountOutgoing: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -63,39 +86,39 @@ export namespace CrewChangeSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'FuneId'
-     */
-    readonly funeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KakuninStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kakuninStatus: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KoukaiMachi'
+     *   display name: 'PortOfChange'
      */
-    readonly koukaiMachi: $PropType['timestamp'] | undefined;
+    readonly portOfChange: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KoukaiShutsugou'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly koukaiShutsugou: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'ScheduledDate'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduleStatus'
+     */
+    readonly scheduleStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +134,9 @@ export namespace CrewChangeSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'YoteiKaisuu'
+     *   display name: 'VesselImoNumber'
      */
-    readonly yoteiKaisuu: $PropType['integer'] | undefined;
+    readonly vesselImoNumber: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +167,7 @@ export interface CrewChangeSchedule extends $ObjectTypeDefinition {
     strictProps: CrewChangeSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CrewChangeSchedule';
-    description: 'Scheduled crew rotation or vessel change event with timing, port, and personnel assignments.';
+    description: 'Scheduled crew-change plan coordinating seafarer rotations between vessels and ports.';
     displayName: 'Crew Change Schedule';
     icon: {
       type: 'blueprint';
@@ -153,13 +176,14 @@ export interface CrewChangeSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewChanges: $ObjectMetadata.Link<VesselManifest, true>;
+      assignedSeafarers: $ObjectMetadata.Link<SeafarerRegistry, true>;
+      manifest: $ObjectMetadata.Link<VesselManifest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +192,27 @@ export interface CrewChangeSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrewCountIncoming'
+       */
+      crewCountIncoming: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrewCountOutgoing'
+       */
+      crewCountOutgoing: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,39 +234,39 @@ export interface CrewChangeSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuneId'
-       */
-      funeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KakuninStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      kakuninStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KoukaiMachi'
+       *   display name: 'PortOfChange'
        */
-      koukaiMachi: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      portOfChange: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KoukaiShutsugou'
+       *   display name: 'RepositoryAnchorId'
        */
-      koukaiShutsugou: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'ScheduledDate'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduleStatus'
+       */
+      scheduleStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +282,9 @@ export interface CrewChangeSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'YoteiKaisuu'
+       *   display name: 'VesselImoNumber'
        */
-      yoteiKaisuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      vesselImoNumber: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CrewChangeSchedule';
     status: 'ACTIVE';

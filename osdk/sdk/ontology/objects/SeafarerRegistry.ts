@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { StcwCertificate } from './StcwCertificate.js';
-import type { VesselManifest } from './VesselManifest.js';
+import type { CrewChangeSchedule } from './CrewChangeSchedule.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +20,43 @@ import type {
 
 export namespace SeafarerRegistry {
   export type PropertyKeys =
-    | 'activeVesselId'
+    | 'activeDuty'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enrollmentDate'
     | 'entityId'
     | 'executionMode'
-    | 'fullShimei'
+    | 'fullLegalName'
     | 'governanceStatus'
-    | 'kaiinKubetsu'
-    | 'lastUpdated'
-    | 'shusshinKuni'
-    | 'torokushaBango'
+    | 'homePort'
+    | 'nationalityCode'
+    | 'ontologyVerificationState'
+    | 'rank'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly certificates: StcwCertificate.ObjectSet;
-    readonly voyageAssignments: VesselManifest.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly schedule: $SingleLinkAccessor<CrewChangeSchedule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveVesselId'
+     *   display name: 'ActiveDuty'
      */
-    readonly activeVesselId: $PropType['string'] | undefined;
+    readonly activeDuty: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +72,12 @@ export namespace SeafarerRegistry {
     /**
      *   property status: active
      *
+     *   display name: 'EnrollmentDate'
+     */
+    readonly enrollmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -71,9 +90,9 @@ export namespace SeafarerRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'FullShimei'
+     *   display name: 'FullLegalName'
      */
-    readonly fullShimei: $PropType['string'] | undefined;
+    readonly fullLegalName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +102,33 @@ export namespace SeafarerRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'KaiinKubetsu'
+     *   display name: 'HomePort'
      */
-    readonly kaiinKubetsu: $PropType['string'] | undefined;
+    readonly homePort: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'NationalityCode'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly nationalityCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShusshinKuni'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shusshinKuni: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TorokushaBango'
+     *   display name: 'Rank'
      */
-    readonly torokushaBango: $PropType['string'] | undefined;
+    readonly rank: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
     strictProps: SeafarerRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeafarerRegistry';
-    description: 'Canonical record of a registered seafarer including identity, rank, and active vessel assignments.';
+    description: 'Canonical record of a registered seafarer including identity, rank, and home port.';
     displayName: 'Seafarer Registry';
     icon: {
       type: 'blueprint';
@@ -155,14 +180,16 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       certificates: $ObjectMetadata.Link<StcwCertificate, true>;
-      voyageAssignments: $ObjectMetadata.Link<VesselManifest, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      schedule: $ObjectMetadata.Link<CrewChangeSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +198,15 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveVesselId'
+       *   display name: 'ActiveDuty'
        */
-      activeVesselId: $PropertyDef<'string', 'nullable', 'single'>;
+      activeDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +222,12 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnrollmentDate'
+       */
+      enrollmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -201,9 +240,9 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FullShimei'
+       *   display name: 'FullLegalName'
        */
-      fullShimei: $PropertyDef<'string', 'nullable', 'single'>;
+      fullLegalName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +252,33 @@ export interface SeafarerRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KaiinKubetsu'
+       *   display name: 'HomePort'
        */
-      kaiinKubetsu: $PropertyDef<'string', 'nullable', 'single'>;
+      homePort: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'NationalityCode'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      nationalityCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShusshinKuni'
+       *   display name: 'OntologyVerificationState'
        */
-      shusshinKuni: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TorokushaBango'
+       *   display name: 'Rank'
        */
-      torokushaBango: $PropertyDef<'string', 'nullable', 'single'>;
+      rank: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SafeManningEvidence } from './SafeManningEvidence.js';
 import type { CrewChangeSchedule } from './CrewChangeSchedule.js';
-import type { SeafarerRegistry } from './SeafarerRegistry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +18,59 @@ import type {
 
 export namespace VesselManifest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
+    | 'departurePort'
+    | 'destinationPort'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'funeId'
     | 'governanceStatus'
-    | 'saiinSuu'
-    | 'shakkoKaitou'
-    | 'shomeiKubun'
-    | 'shukkoKaijo'
+    | 'manifestClosed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voyageId';
+    | 'vesselImoNumber'
+    | 'voyageNumber';
 
   export interface Links {
-    readonly safeManningRecords: SafeManningEvidence.ObjectSet;
-    readonly seafarer: $SingleLinkAccessor<SeafarerRegistry>;
-    readonly vessel: $SingleLinkAccessor<CrewChangeSchedule>;
+    readonly evidence: $SingleLinkAccessor<SafeManningEvidence>;
+    readonly schedules: CrewChangeSchedule.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeparturePort'
+     */
+    readonly departurePort: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DestinationPort'
+     */
+    readonly destinationPort: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,39 +92,27 @@ export namespace VesselManifest {
     /**
      *   property status: active
      *
-     *   display name: 'FuneId'
-     */
-    readonly funeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SaiinSuu'
+     *   display name: 'ManifestClosed'
      */
-    readonly saiinSuu: $PropType['integer'] | undefined;
+    readonly manifestClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShakkoKaitou'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shakkoKaitou: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShomeiKubun'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shomeiKubun: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShukkoKaijo'
-     */
-    readonly shukkoKaijo: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,9 +128,15 @@ export namespace VesselManifest {
     /**
      *   property status: active
      *
-     *   display name: 'VoyageId'
+     *   display name: 'VesselImoNumber'
      */
-    readonly voyageId: $PropType['string'] | undefined;
+    readonly vesselImoNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoyageNumber'
+     */
+    readonly voyageNumber: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +167,7 @@ export interface VesselManifest extends $ObjectTypeDefinition {
     strictProps: VesselManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VesselManifest';
-    description: 'Cargo or personnel manifest record associated with a vessel voyage or port call.';
+    description: 'Manifest record for a vessel voyage including cargo, crew complement, and regulatory status.';
     displayName: 'Vessel Manifest';
     icon: {
       type: 'blueprint';
@@ -157,15 +176,14 @@ export interface VesselManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safeManningRecords: $ObjectMetadata.Link<SafeManningEvidence, true>;
-      seafarer: $ObjectMetadata.Link<SeafarerRegistry, false>;
-      vessel: $ObjectMetadata.Link<CrewChangeSchedule, false>;
+      evidence: $ObjectMetadata.Link<SafeManningEvidence, false>;
+      schedules: $ObjectMetadata.Link<CrewChangeSchedule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +192,33 @@ export interface VesselManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeparturePort'
+       */
+      departurePort: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DestinationPort'
+       */
+      destinationPort: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +240,27 @@ export interface VesselManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuneId'
-       */
-      funeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SaiinSuu'
+       *   display name: 'ManifestClosed'
        */
-      saiinSuu: $PropertyDef<'integer', 'nullable', 'single'>;
+      manifestClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShakkoKaitou'
+       *   display name: 'OntologyVerificationState'
        */
-      shakkoKaitou: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShomeiKubun'
+       *   display name: 'RepositoryAnchorId'
        */
-      shomeiKubun: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShukkoKaijo'
-       */
-      shukkoKaijo: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,9 +276,15 @@ export interface VesselManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoyageId'
+       *   display name: 'VesselImoNumber'
        */
-      voyageId: $PropertyDef<'string', 'nullable', 'single'>;
+      vesselImoNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoyageNumber'
+       */
+      voyageNumber: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VesselManifest';
     status: 'ACTIVE';

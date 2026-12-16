@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-crew under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objSeafarerRegistry = defineObject({
   apiName: "SeafarerRegistry",
   displayName: "Seafarer Registry",
   pluralDisplayName: "Seafarer Registrys",
-  description: "Canonical record of a registered seafarer including identity, rank, and active vessel assignments.",
+  description: "Canonical record of a registered seafarer including identity, rank, and home port.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    fullShimei: str(),
-    kaiinKubetsu: str(),
-    shusshinKuni: str(),
-    torokushaBango: str(),
-    activeVesselId: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    fullLegalName: str(),
+    nationalityCode: str(),
+    rank: str(),
+    homePort: str(),
+    enrollmentDate: ts(),
+    activeDuty: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,25 @@ export const objStcwCertificate = defineObject({
   apiName: "StcwCertificate",
   displayName: "STCW Certificate",
   pluralDisplayName: "STCW Certificates",
-  description: "Record of a seafarer's STCW competency certificate with validity tracking and expiry gates.",
+  description: "STCW (Standards of Training, Certification and Watchkeeping) certificate issued to a seafarer.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shoShuBango: str(),
-    stcwShuRui: str(),
-    hasseiKaijo: ts(),
-    shikoKigen: ts(),
-    shusshinKuni: str(),
-    seafarerId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    certificateNumber: str(),
+    competencyLevel: str(),
+    issueDate: ts(),
+    expiryDate: ts(),
+    renewalRequired: bool(),
+    issuingAuthority: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,47 +184,24 @@ export const objSafeManningEvidence = defineObject({
   apiName: "SafeManningEvidence",
   displayName: "Safe Manning Evidence",
   pluralDisplayName: "Safe Manning Evidences",
-  description: "Evidence record demonstrating compliance with safe-manning requirements for a vessel at a given point in time.",
+  description: "Evidence artifact attesting that a vessel meets safe-manning requirements for a given voyage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    funeId: str(),
-    shomeiBiki: int(),
-    shomeiKaisai: ts(),
-    gokakuStatus: bool(),
-    shouSaishaShu: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCrewChangeSchedule = defineObject({
-  apiName: "CrewChangeSchedule",
-  displayName: "Crew Change Schedule",
-  pluralDisplayName: "Crew Change Schedules",
-  description: "Scheduled crew rotation or vessel change event with timing, port, and personnel assignments.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    funeId: str(),
-    koukaiMachi: ts(),
-    koukaiShutsugou: ts(),
-    yoteiKaisuu: int(),
-    kakuninStatus: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    voyageId: str(),
+    requiredCrewCount: int(),
+    actualCrewCount: int(),
+    attestedAt: ts(),
+    compliant: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,22 +211,53 @@ export const objVesselManifest = defineObject({
   apiName: "VesselManifest",
   displayName: "Vessel Manifest",
   pluralDisplayName: "Vessel Manifests",
-  description: "Cargo or personnel manifest record associated with a vessel voyage or port call.",
+  description: "Manifest record for a vessel voyage including cargo, crew complement, and regulatory status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    funeId: str(),
-    voyageId: str(),
-    saiinSuu: int(),
-    shukkoKaijo: ts(),
-    shakkoKaitou: ts(),
-    shomeiKubun: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    vesselImoNumber: str(),
+    voyageNumber: str(),
+    departurePort: str(),
+    destinationPort: str(),
+    manifestClosed: bool(),
+    closedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCrewChangeSchedule = defineObject({
+  apiName: "CrewChangeSchedule",
+  displayName: "Crew Change Schedule",
+  pluralDisplayName: "Crew Change Schedules",
+  description: "Scheduled crew-change plan coordinating seafarer rotations between vessels and ports.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    scheduledDate: ts(),
+    vesselImoNumber: str(),
+    portOfChange: str(),
+    crewCountOutgoing: int(),
+    crewCountIncoming: int(),
+    scheduleStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,22 +267,25 @@ export const objMurakumoCell = defineObject({
   apiName: "MurakumoCell",
   displayName: "Murakumo Cell",
   pluralDisplayName: "Murakumo Cells",
-  description: "Executable boundary cell in the murakumo node graph that declares collections, gates, and planned effects.",
+  description: "Executable boundary cell in the Murakumo runtime that declares collections, gates, and effects for crew operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cellName: str(),
-    shoshoCollection: str(),
+    cellIndex: int(),
     murakumoNode: str(),
     gateCount: int(),
-    gatesAttested: bool(),
-    plannedEffects: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    gatesSatisfied: bool(),
+    effectsPlanned: bool(),
+    lastExecutedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -253,109 +314,155 @@ export const linkSeafarerHoldsCertificate = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkVesselHasSafeManning = defineLink({
-  apiName: "vesselHasSafeManning",
+export const linkCertificateSupportsEvidence = defineLink({
+  apiName: "certificateSupportsEvidence",
   one: {
-    object: objVesselManifest,
+    object: objStcwCertificate,
     metadata: {
-      apiName: "safeManningRecords",
-      displayName: "safeManningRecords",
-      pluralDisplayName: "safeManningRecords",
+      apiName: "supportingCertificates",
+      displayName: "supportingCertificates",
+      pluralDisplayName: "supportingCertificates",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSafeManningEvidence,
     metadata: {
-      apiName: "vesselManifest",
-      displayName: "vesselManifest",
-      pluralDisplayName: "vesselManifest",
+      apiName: "evidence",
+      displayName: "evidence",
+      pluralDisplayName: "evidence",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCrewChangeForVessel = defineLink({
-  apiName: "crewChangeForVessel",
+export const linkEvidenceCoversManifest = defineLink({
+  apiName: "evidenceCoversManifest",
+  one: {
+    object: objSafeManningEvidence,
+    metadata: {
+      apiName: "coveredManifests",
+      displayName: "coveredManifests",
+      pluralDisplayName: "coveredManifests",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVesselManifest,
+    metadata: {
+      apiName: "evidence",
+      displayName: "evidence",
+      pluralDisplayName: "evidence",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkManifestSchedulesChange = defineLink({
+  apiName: "manifestSchedulesChange",
+  one: {
+    object: objVesselManifest,
+    metadata: {
+      apiName: "schedules",
+      displayName: "schedules",
+      pluralDisplayName: "schedules",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCrewChangeSchedule,
+    metadata: {
+      apiName: "manifest",
+      displayName: "manifest",
+      pluralDisplayName: "manifest",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkScheduleAssignsSeafarer = defineLink({
+  apiName: "scheduleAssignsSeafarer",
   one: {
     object: objCrewChangeSchedule,
     metadata: {
-      apiName: "crewChanges",
-      displayName: "crewChanges",
-      pluralDisplayName: "crewChanges",
+      apiName: "assignedSeafarers",
+      displayName: "assignedSeafarers",
+      pluralDisplayName: "assignedSeafarers",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objVesselManifest,
-    metadata: {
-      apiName: "vessel",
-      displayName: "vessel",
-      pluralDisplayName: "vessel",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMurakumoCellGatesSafeManning = defineLink({
-  apiName: "murakumoCellGatesSafeManning",
-  one: {
-    object: objMurakumoCell,
-    metadata: {
-      apiName: "gatedEvidence",
-      displayName: "gatedEvidence",
-      pluralDisplayName: "gatedEvidence",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSafeManningEvidence,
-    metadata: {
-      apiName: "gatingCell",
-      displayName: "gatingCell",
-      pluralDisplayName: "gatingCell",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSeafarerAssignedToVoyage = defineLink({
-  apiName: "seafarerAssignedToVoyage",
-  one: {
     object: objSeafarerRegistry,
     metadata: {
-      apiName: "voyageAssignments",
-      displayName: "voyageAssignments",
-      pluralDisplayName: "voyageAssignments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objVesselManifest,
-    metadata: {
-      apiName: "seafarer",
-      displayName: "seafarer",
-      pluralDisplayName: "seafarer",
+      apiName: "schedule",
+      displayName: "schedule",
+      pluralDisplayName: "schedule",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "maritimeCrewOperationsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "maritimeCrewOperationsGovernedRecords",
+      displayName: "maritimeCrewOperationsGovernedRecords",
+      pluralDisplayName: "maritimeCrewOperationsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeafarerRegistry,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "maritimeCrewOperationsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "maritimeCrewOperationsDomainItems",
+      displayName: "maritimeCrewOperationsDomainItems",
+      pluralDisplayName: "maritimeCrewOperationsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSeafarerRegistry,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterSeafarer = defineCreateObjectAction({
   objectType: objSeafarerRegistry,
   apiName: "register-seafarer",
   displayName: "Register Seafarer",
-  description: "Create or update a seafarer registry entry with identity, rank, and certification references.",
+  description: "Enroll a new seafarer into the registry with identity, rank, and home port details.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    fullShimei: reqStr(),
-    kaiinKubetsu: reqStr(),
-    shusshinKuni: reqStr(),
+    fullLegalName: reqStr(),
+    nationalityCode: reqStr(),
+    rank: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,13 +475,13 @@ export const actionVerifyStcwExpiry = defineCreateObjectAction({
   objectType: objStcwCertificate,
   apiName: "verify-stcw-expiry",
   displayName: "Verify STCW Expiry",
-  description: "Check certificate validity against current date and flag any approaching or past expiry.",
+  description: "Check whether a certificate is expired or approaching expiry and flag for renewal.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    shoShuBango: reqStr(),
-    stcwShuRui: reqStr(),
-    hasseiKaijo: reqTs(),
+    certificateNumber: reqStr(),
+    competencyLevel: reqStr(),
+    issueDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -387,51 +494,13 @@ export const actionAttestSafeManning = defineCreateObjectAction({
   objectType: objSafeManningEvidence,
   apiName: "attest-safe-manning",
   displayName: "Attest Safe Manning",
-  description: "Record or update safe-manning evidence for a vessel, validating gate requirements.",
+  description: "Create or update safe-manning evidence for a voyage, validating crew count against requirements.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    funeId: reqStr(),
-    shomeiBiki: reqInt(),
-    shomeiKaisai: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionScheduleCrewChange = defineCreateObjectAction({
-  objectType: objCrewChangeSchedule,
-  apiName: "schedule-crew-change",
-  displayName: "Schedule Crew Change",
-  description: "Create or modify a crew-change schedule entry with port, timing, and personnel counts.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    funeId: reqStr(),
-    koukaiMachi: reqTs(),
-    koukaiShutsugou: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExecuteMurakumoCell = defineCreateObjectAction({
-  objectType: objMurakumoCell,
-  apiName: "execute-murakumo-cell",
-  displayName: "Execute Murakumo Cell",
-  description: "Evaluate cell gates and, if all attested, plan and execute the cell's effects.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cellName: reqStr(),
-    shoshoCollection: reqStr(),
-    murakumoNode: reqStr(),
+    voyageId: reqStr(),
+    requiredCrewCount: reqInt(),
+    actualCrewCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -444,13 +513,51 @@ export const actionCloseVesselManifest = defineCreateObjectAction({
   objectType: objVesselManifest,
   apiName: "close-vessel-manifest",
   displayName: "Close Vessel Manifest",
-  description: "Finalize a voyage manifest by recording arrival time and confirming item counts.",
+  description: "Close an open vessel manifest, recording the closure timestamp and final status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    funeId: reqStr(),
-    voyageId: reqStr(),
-    saiinSuu: reqInt(),
+    vesselImoNumber: reqStr(),
+    voyageNumber: reqStr(),
+    departurePort: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionScheduleCrewChange = defineCreateObjectAction({
+  objectType: objCrewChangeSchedule,
+  apiName: "schedule-crew-change",
+  displayName: "Schedule Crew Change",
+  description: "Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    scheduledDate: reqTs(),
+    vesselImoNumber: reqStr(),
+    portOfChange: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionExecuteMurakumoCell = defineCreateObjectAction({
+  objectType: objMurakumoCell,
+  apiName: "execute-murakumo-cell",
+  displayName: "Execute Murakumo Cell",
+  description: "Attempt to execute a Murakumo cell; blocked if any required gate is unattested.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cellIndex: reqInt(),
+    murakumoNode: reqStr(),
+    gateCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
