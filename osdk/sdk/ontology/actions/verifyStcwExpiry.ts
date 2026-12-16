@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyStcwExpiry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certificateNumber: {
+      displayName: 'CertificateNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    competencyLevel: {
+      displayName: 'CompetencyLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,46 +53,46 @@ export namespace verifyStcwExpiry {
       nullable: false;
       type: 'string';
     };
+    expiryDate: {
+      displayName: 'ExpiryDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hasseiKaijo: {
-      displayName: 'HasseiKaijo';
+    issueDate: {
+      displayName: 'IssueDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    seafarerId: {
-      displayName: 'SeafarerId';
+    issuingAuthority: {
+      displayName: 'IssuingAuthority';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    shikoKigen: {
-      displayName: 'ShikoKigen';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    shoShuBango: {
-      displayName: 'ShoShuBango';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    shusshinKuni: {
-      displayName: 'ShusshinKuni';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    stcwShuRui: {
-      displayName: 'StcwShuRui';
+    renewalRequired: {
+      displayName: 'RenewalRequired';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +110,15 @@ export namespace verifyStcwExpiry {
   };
 
   /**
-   * Check certificate validity against current date and flag any approaching or past expiry.
+   * Check whether a certificate is expired or approaching expiry and flag for renewal.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly certificateNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly competencyLevel: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +127,19 @@ export namespace verifyStcwExpiry {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expiryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasseiKaijo: ActionParam.PrimitiveType<'timestamp'>;
+    readonly issueDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly seafarerId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly issuingAuthority?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shikoKigen?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shoShuBango: ActionParam.PrimitiveType<'string'>;
+    readonly renewalRequired?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shusshinKuni?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly stcwShuRui: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace verifyStcwExpiry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Check certificate validity against current date and flag any approaching or past expiry.
+     * Check whether a certificate is expired or approaching expiry and flag for renewal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyStcwExpiry.Params,
@@ -140,30 +164,33 @@ export namespace verifyStcwExpiry {
 }
 
 /**
- * Check certificate validity against current date and flag any approaching or past expiry.
+ * Check whether a certificate is expired or approaching expiry and flag for renewal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} certificateNumber
+ * @param {ActionParam.PrimitiveType<"string">} competencyLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiryDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} hasseiKaijo
- * @param {ActionParam.PrimitiveType<"string">} [seafarerId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [shikoKigen]
- * @param {ActionParam.PrimitiveType<"string">} shoShuBango
- * @param {ActionParam.PrimitiveType<"string">} [shusshinKuni]
- * @param {ActionParam.PrimitiveType<"string">} stcwShuRui
+ * @param {ActionParam.PrimitiveType<"timestamp">} issueDate
+ * @param {ActionParam.PrimitiveType<"string">} [issuingAuthority]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [renewalRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyStcwExpiry extends ActionDefinition<verifyStcwExpiry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyStcwExpiry';
-    description: 'Check certificate validity against current date and flag any approaching or past expiry.';
+    description: 'Check whether a certificate is expired or approaching expiry and flag for renewal.';
     displayName: 'Verify STCW Expiry';
     modifiedEntities: {
       StcwCertificate: {

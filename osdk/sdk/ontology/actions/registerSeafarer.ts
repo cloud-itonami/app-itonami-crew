@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSeafarer {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeVesselId: {
-      displayName: 'ActiveVesselId';
+    activeDuty: {
+      displayName: 'ActiveDuty';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,6 +35,12 @@ export namespace registerSeafarer {
       nullable: false;
       type: 'boolean';
     };
+    enrollmentDate: {
+      displayName: 'EnrollmentDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
@@ -41,8 +53,8 @@ export namespace registerSeafarer {
       nullable: false;
       type: 'string';
     };
-    fullShimei: {
-      displayName: 'FullShimei';
+    fullLegalName: {
+      displayName: 'FullLegalName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,26 +65,32 @@ export namespace registerSeafarer {
       nullable: false;
       type: 'string';
     };
-    kaiinKubetsu: {
-      displayName: 'KaiinKubetsu';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    homePort: {
+      displayName: 'HomePort';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    shusshinKuni: {
-      displayName: 'ShusshinKuni';
+    nationalityCode: {
+      displayName: 'NationalityCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    torokushaBango: {
-      displayName: 'TorokushaBango';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rank: {
+      displayName: 'Rank';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +110,36 @@ export namespace registerSeafarer {
   };
 
   /**
-   * Create or update a seafarer registry entry with identity, rank, and certification references.
+   * Enroll a new seafarer into the registry with identity, rank, and home port details.
    */
   export interface Params {
-    readonly activeVesselId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly activeDuty?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly enrollmentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fullShimei: ActionParam.PrimitiveType<'string'>;
+    readonly fullLegalName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kaiinKubetsu: ActionParam.PrimitiveType<'string'>;
+    readonly homePort?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly nationalityCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly shusshinKuni: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly torokushaBango?: ActionParam.PrimitiveType<'string'> | null;
+    readonly rank: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerSeafarer {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a seafarer registry entry with identity, rank, and certification references.
+     * Enroll a new seafarer into the registry with identity, rank, and home port details.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSeafarer.Params,
@@ -140,30 +164,33 @@ export namespace registerSeafarer {
 }
 
 /**
- * Create or update a seafarer registry entry with identity, rank, and certification references.
+ * Enroll a new seafarer into the registry with identity, rank, and home port details.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [activeVesselId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [activeDuty]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [enrollmentDate]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fullShimei
+ * @param {ActionParam.PrimitiveType<"string">} fullLegalName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} kaiinKubetsu
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} shusshinKuni
- * @param {ActionParam.PrimitiveType<"string">} [torokushaBango]
+ * @param {ActionParam.PrimitiveType<"string">} [homePort]
+ * @param {ActionParam.PrimitiveType<"string">} nationalityCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} rank
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerSeafarer extends ActionDefinition<registerSeafarer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSeafarer';
-    description: 'Create or update a seafarer registry entry with identity, rank, and certification references.';
+    description: 'Enroll a new seafarer into the registry with identity, rank, and home port details.';
     displayName: 'Register Seafarer';
     modifiedEntities: {
       SeafarerRegistry: {

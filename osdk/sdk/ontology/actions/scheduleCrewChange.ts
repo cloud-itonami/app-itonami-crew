@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace scheduleCrewChange {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crewCountIncoming: {
+      displayName: 'CrewCountIncoming';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    crewCountOutgoing: {
+      displayName: 'CrewCountOutgoing';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,41 +53,41 @@ export namespace scheduleCrewChange {
       nullable: false;
       type: 'string';
     };
-    funeId: {
-      displayName: 'FuneId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    kakuninStatus: {
-      displayName: 'KakuninStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    koukaiMachi: {
-      displayName: 'KoukaiMachi';
+    portOfChange: {
+      displayName: 'PortOfChange';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledDate: {
+      displayName: 'ScheduledDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    koukaiShutsugou: {
-      displayName: 'KoukaiShutsugou';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    scheduleStatus: {
+      displayName: 'ScheduleStatus';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,19 +101,25 @@ export namespace scheduleCrewChange {
       nullable: false;
       type: 'string';
     };
-    yoteiKaisuu: {
-      displayName: 'YoteiKaisuu';
+    vesselImoNumber: {
+      displayName: 'VesselImoNumber';
       multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      nullable: false;
+      type: 'string';
     };
   };
 
   /**
-   * Create or modify a crew-change schedule entry with port, timing, and personnel counts.
+   * Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crewCountIncoming?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly crewCountOutgoing?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,29 +127,29 @@ export namespace scheduleCrewChange {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly funeId: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kakuninStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly koukaiMachi: ActionParam.PrimitiveType<'timestamp'>;
+    readonly portOfChange: ActionParam.PrimitiveType<'string'>;
 
-    readonly koukaiShutsugou: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly scheduledDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly scheduleStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly yoteiKaisuu?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly vesselImoNumber: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or modify a crew-change schedule entry with port, timing, and personnel counts.
+     * Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: scheduleCrewChange.Params,
@@ -140,30 +164,33 @@ export namespace scheduleCrewChange {
 }
 
 /**
- * Create or modify a crew-change schedule entry with port, timing, and personnel counts.
+ * Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} [crewCountIncoming]
+ * @param {ActionParam.PrimitiveType<"integer">} [crewCountOutgoing]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} funeId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [kakuninStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} koukaiMachi
- * @param {ActionParam.PrimitiveType<"timestamp">} koukaiShutsugou
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} portOfChange
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scheduledDate
+ * @param {ActionParam.PrimitiveType<"string">} [scheduleStatus]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [yoteiKaisuu]
+ * @param {ActionParam.PrimitiveType<"string">} vesselImoNumber
  */
 export interface scheduleCrewChange extends ActionDefinition<scheduleCrewChange.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'scheduleCrewChange';
-    description: 'Create or modify a crew-change schedule entry with port, timing, and personnel counts.';
+    description: 'Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.';
     displayName: 'Schedule Crew Change';
     modifiedEntities: {
       CrewChangeSchedule: {

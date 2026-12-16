@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafeManningEvidence } from './SafeManningEvidence.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +16,50 @@ import type {
 
 export namespace MurakumoCell {
   export type PropertyKeys =
-    | 'cellName'
+    | 'canonicalTargetId'
+    | 'cellIndex'
     | 'createdAt'
+    | 'effectsPlanned'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'gateCount'
-    | 'gatesAttested'
+    | 'gatesSatisfied'
     | 'governanceStatus'
+    | 'lastExecutedAt'
     | 'murakumoNode'
-    | 'plannedEffects'
-    | 'shoshoCollection'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly gatedEvidence: SafeManningEvidence.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellIndex'
+     */
+    readonly cellIndex: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectsPlanned'
+     */
+    readonly effectsPlanned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +87,9 @@ export namespace MurakumoCell {
     /**
      *   property status: active
      *
-     *   display name: 'GatesAttested'
+     *   display name: 'GatesSatisfied'
      */
-    readonly gatesAttested: $PropType['boolean'] | undefined;
+    readonly gatesSatisfied: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +99,27 @@ export namespace MurakumoCell {
     /**
      *   property status: active
      *
+     *   display name: 'LastExecutedAt'
+     */
+    readonly lastExecutedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MurakumoNode'
      */
     readonly murakumoNode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedEffects'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedEffects: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoshoCollection'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shoshoCollection: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +162,7 @@ export interface MurakumoCell extends $ObjectTypeDefinition {
     strictProps: MurakumoCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoCell';
-    description: 'Executable boundary cell in the murakumo node graph that declares collections, gates, and planned effects.';
+    description: 'Executable boundary cell in the Murakumo runtime that declares collections, gates, and effects for crew operations.';
     displayName: 'Murakumo Cell';
     icon: {
       type: 'blueprint';
@@ -153,14 +171,12 @@ export interface MurakumoCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      gatedEvidence: $ObjectMetadata.Link<SafeManningEvidence, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -168,15 +184,27 @@ export interface MurakumoCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellName'
+       *   display name: 'CanonicalTargetId'
        */
-      cellName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellIndex'
+       */
+      cellIndex: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectsPlanned'
+       */
+      effectsPlanned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +232,9 @@ export interface MurakumoCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GatesAttested'
+       *   display name: 'GatesSatisfied'
        */
-      gatesAttested: $PropertyDef<'boolean', 'nullable', 'single'>;
+      gatesSatisfied: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +244,27 @@ export interface MurakumoCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastExecutedAt'
+       */
+      lastExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MurakumoNode'
        */
       murakumoNode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedEffects'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedEffects: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoshoCollection'
+       *   display name: 'RepositoryAnchorId'
        */
-      shoshoCollection: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

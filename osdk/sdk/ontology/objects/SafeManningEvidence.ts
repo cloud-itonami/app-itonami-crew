@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { StcwCertificate } from './StcwCertificate.js';
 import type { VesselManifest } from './VesselManifest.js';
-import type { MurakumoCell } from './MurakumoCell.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +18,52 @@ import type {
 
 export namespace SafeManningEvidence {
   export type PropertyKeys =
+    | 'actualCrewCount'
+    | 'attestedAt'
+    | 'canonicalTargetId'
+    | 'compliant'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'funeId'
-    | 'gokakuStatus'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'shomeiBiki'
-    | 'shomeiKaisai'
-    | 'shouSaishaShu'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiredCrewCount'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'voyageId';
 
   export interface Links {
-    readonly gatingCell: $SingleLinkAccessor<MurakumoCell>;
-    readonly vesselManifest: $SingleLinkAccessor<VesselManifest>;
+    readonly coveredManifests: VesselManifest.ObjectSet;
+    readonly evidence: $SingleLinkAccessor<StcwCertificate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActualCrewCount'
+     */
+    readonly actualCrewCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestedAt'
+     */
+    readonly attestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Compliant'
+     */
+    readonly compliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +91,27 @@ export namespace SafeManningEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'FuneId'
-     */
-    readonly funeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GokakuStatus'
-     */
-    readonly gokakuStatus: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShomeiBiki'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shomeiBiki: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShomeiKaisai'
+     *   display name: 'RequiredCrewCount'
      */
-    readonly shomeiKaisai: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ShouSaishaShu'
-     */
-    readonly shouSaishaShu: $PropType['string'] | undefined;
+    readonly requiredCrewCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +124,12 @@ export namespace SafeManningEvidence {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VoyageId'
+     */
+    readonly voyageId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,7 +160,7 @@ export interface SafeManningEvidence extends $ObjectTypeDefinition {
     strictProps: SafeManningEvidence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafeManningEvidence';
-    description: 'Evidence record demonstrating compliance with safe-manning requirements for a vessel at a given point in time.';
+    description: 'Evidence artifact attesting that a vessel meets safe-manning requirements for a given voyage.';
     displayName: 'Safe Manning Evidence';
     icon: {
       type: 'blueprint';
@@ -155,19 +169,43 @@ export interface SafeManningEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatingCell: $ObjectMetadata.Link<MurakumoCell, false>;
-      vesselManifest: $ObjectMetadata.Link<VesselManifest, false>;
+      coveredManifests: $ObjectMetadata.Link<VesselManifest, true>;
+      evidence: $ObjectMetadata.Link<StcwCertificate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActualCrewCount'
+       */
+      actualCrewCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestedAt'
+       */
+      attestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Compliant'
+       */
+      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +233,27 @@ export interface SafeManningEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FuneId'
-       */
-      funeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GokakuStatus'
-       */
-      gokakuStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShomeiBiki'
+       *   display name: 'RepositoryAnchorId'
        */
-      shomeiBiki: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShomeiKaisai'
+       *   display name: 'RequiredCrewCount'
        */
-      shomeiKaisai: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ShouSaishaShu'
-       */
-      shouSaishaShu: $PropertyDef<'string', 'nullable', 'single'>;
+      requiredCrewCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,6 +266,12 @@ export interface SafeManningEvidence extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VoyageId'
+       */
+      voyageId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.SafeManningEvidence';
     status: 'ACTIVE';

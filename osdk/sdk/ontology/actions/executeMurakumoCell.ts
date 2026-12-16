@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeMurakumoCell {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellName: {
-      displayName: 'CellName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cellIndex: {
+      displayName: 'CellIndex';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    effectsPlanned: {
+      displayName: 'EffectsPlanned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -44,11 +56,11 @@ export namespace executeMurakumoCell {
     gateCount: {
       displayName: 'GateCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    gatesAttested: {
-      displayName: 'GatesAttested';
+    gatesSatisfied: {
+      displayName: 'GatesSatisfied';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,22 +71,28 @@ export namespace executeMurakumoCell {
       nullable: false;
       type: 'string';
     };
+    lastExecutedAt: {
+      displayName: 'LastExecutedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     murakumoNode: {
       displayName: 'MurakumoNode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    plannedEffects: {
-      displayName: 'PlannedEffects';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    shoshoCollection: {
-      displayName: 'ShoshoCollection';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,16 @@ export namespace executeMurakumoCell {
   };
 
   /**
-   * Evaluate cell gates and, if all attested, plan and execute the cell's effects.
+   * Attempt to execute a Murakumo cell; blocked if any required gate is unattested.
    */
   export interface Params {
-    readonly cellName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cellIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly effectsPlanned?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +127,19 @@ export namespace executeMurakumoCell {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gateCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly gateCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly gatesAttested?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly gatesSatisfied?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly lastExecutedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly murakumoNode: ActionParam.PrimitiveType<'string'>;
 
-    readonly plannedEffects?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shoshoCollection: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace executeMurakumoCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Evaluate cell gates and, if all attested, plan and execute the cell's effects.
+     * Attempt to execute a Murakumo cell; blocked if any required gate is unattested.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeMurakumoCell.Params,
@@ -140,30 +164,33 @@ export namespace executeMurakumoCell {
 }
 
 /**
- * Evaluate cell gates and, if all attested, plan and execute the cell's effects.
+ * Attempt to execute a Murakumo cell; blocked if any required gate is unattested.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cellName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} cellIndex
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [effectsPlanned]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [gateCount]
- * @param {ActionParam.PrimitiveType<"boolean">} [gatesAttested]
+ * @param {ActionParam.PrimitiveType<"integer">} gateCount
+ * @param {ActionParam.PrimitiveType<"boolean">} [gatesSatisfied]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastExecutedAt]
  * @param {ActionParam.PrimitiveType<"string">} murakumoNode
- * @param {ActionParam.PrimitiveType<"integer">} [plannedEffects]
- * @param {ActionParam.PrimitiveType<"string">} shoshoCollection
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeMurakumoCell extends ActionDefinition<executeMurakumoCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeMurakumoCell';
-    description: "Evaluate cell gates and, if all attested, plan and execute the cell's effects.";
+    description: 'Attempt to execute a Murakumo cell; blocked if any required gate is unattested.';
     displayName: 'Execute Murakumo Cell';
     modifiedEntities: {
       MurakumoCell: {

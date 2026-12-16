@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SeafarerRegistry } from './SeafarerRegistry.js';
+import type { SafeManningEvidence } from './SafeManningEvidence.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,47 @@ import type {
 
 export namespace StcwCertificate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'certificateNumber'
+    | 'competencyLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiryDate'
     | 'governanceStatus'
-    | 'hasseiKaijo'
-    | 'seafarerId'
-    | 'shikoKigen'
-    | 'shoShuBango'
-    | 'shusshinKuni'
-    | 'stcwShuRui'
+    | 'issueDate'
+    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'renewalRequired'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly holder: $SingleLinkAccessor<SeafarerRegistry>;
+    readonly supportingCertificates: SafeManningEvidence.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificateNumber'
+     */
+    readonly certificateNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompetencyLevel'
+     */
+    readonly competencyLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +86,45 @@ export namespace StcwCertificate {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiryDate'
+     */
+    readonly expiryDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasseiKaijo'
+     *   display name: 'IssueDate'
      */
-    readonly hasseiKaijo: $PropType['timestamp'] | undefined;
+    readonly issueDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeafarerId'
+     *   display name: 'IssuingAuthority'
      */
-    readonly seafarerId: $PropType['string'] | undefined;
+    readonly issuingAuthority: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShikoKigen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shikoKigen: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShoShuBango'
+     *   display name: 'RenewalRequired'
      */
-    readonly shoShuBango: $PropType['string'] | undefined;
+    readonly renewalRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShusshinKuni'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shusshinKuni: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StcwShuRui'
-     */
-    readonly stcwShuRui: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +167,7 @@ export interface StcwCertificate extends $ObjectTypeDefinition {
     strictProps: StcwCertificate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StcwCertificate';
-    description: "Record of a seafarer's STCW competency certificate with validity tracking and expiry gates.";
+    description: 'STCW (Standards of Training, Certification and Watchkeeping) certificate issued to a seafarer.';
     displayName: 'STCW Certificate';
     icon: {
       type: 'blueprint';
@@ -153,18 +176,37 @@ export interface StcwCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       holder: $ObjectMetadata.Link<SeafarerRegistry, false>;
+      supportingCertificates: $ObjectMetadata.Link<SafeManningEvidence, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificateNumber'
+       */
+      certificateNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompetencyLevel'
+       */
+      competencyLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +234,45 @@ export interface StcwCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiryDate'
+       */
+      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasseiKaijo'
+       *   display name: 'IssueDate'
        */
-      hasseiKaijo: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeafarerId'
+       *   display name: 'IssuingAuthority'
        */
-      seafarerId: $PropertyDef<'string', 'nullable', 'single'>;
+      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShikoKigen'
+       *   display name: 'OntologyVerificationState'
        */
-      shikoKigen: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShoShuBango'
+       *   display name: 'RenewalRequired'
        */
-      shoShuBango: $PropertyDef<'string', 'nullable', 'single'>;
+      renewalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShusshinKuni'
+       *   display name: 'RepositoryAnchorId'
        */
-      shusshinKuni: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StcwShuRui'
-       */
-      stcwShuRui: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

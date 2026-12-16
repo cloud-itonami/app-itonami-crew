@@ -2,7 +2,7 @@
   "actionTypes": {
     "attest-safe-manning": {
       "apiName": "attest-safe-manning",
-      "description": "Record or update safe-manning evidence for a vessel, validating gate requirements.",
+      "description": "Create or update safe-manning evidence for a voyage, validating crew count against requirements.",
       "displayName": "Attest Safe Manning",
       "operations": [
         {
@@ -11,6 +11,42 @@
         }
       ],
       "parameters": {
+        "actualCrewCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActualCrewCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "attestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Compliant",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -65,24 +101,6 @@
             }
           }
         },
-        "funeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FuneId",
-          "required": true,
-          "typeClasses": []
-        },
-        "gokakuStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "GokakuStatus",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,207 +136,31 @@
             }
           }
         },
-        "lastUpdated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shomeiBiki": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiredCrewCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ShomeiBiki",
+          "displayName": "RequiredCrewCount",
           "required": true,
-          "typeClasses": []
-        },
-        "shomeiKaisai": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShomeiKaisai",
-          "required": true,
-          "typeClasses": []
-        },
-        "shouSaishaShu": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShouSaishaShu",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.attest-safe-manning",
-      "status": "ACTIVE"
-    },
-    "close-vessel-manifest": {
-      "apiName": "close-vessel-manifest",
-      "description": "Finalize a voyage manifest by recording arrival time and confirming item counts.",
-      "displayName": "Close Vessel Manifest",
-      "operations": [
-        {
-          "objectTypeApiName": "VesselManifest",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "funeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FuneId",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "saiinSuu": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "SaiinSuu",
-          "required": true,
-          "typeClasses": []
-        },
-        "shakkoKaitou": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShakkoKaitou",
-          "required": false,
-          "typeClasses": []
-        },
-        "shomeiKubun": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShomeiKubun",
-          "required": false,
-          "typeClasses": []
-        },
-        "shukkoKaijo": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShukkoKaijo",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -349,12 +191,215 @@
           "typeClasses": []
         }
       },
+      "rid": "ri.action.attest-safe-manning",
+      "status": "ACTIVE"
+    },
+    "close-vessel-manifest": {
+      "apiName": "close-vessel-manifest",
+      "description": "Close an open vessel manifest, recording the closure timestamp and final status.",
+      "displayName": "Close Vessel Manifest",
+      "operations": [
+        {
+          "objectTypeApiName": "VesselManifest",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "departurePort": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeparturePort",
+          "required": true,
+          "typeClasses": []
+        },
+        "destinationPort": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationPort",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "manifestClosed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ManifestClosed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "vesselImoNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VesselImoNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageNumber",
+          "required": true,
+          "typeClasses": []
+        }
+      },
       "rid": "ri.action.close-vessel-manifest",
       "status": "ACTIVE"
     },
     "execute-murakumo-cell": {
       "apiName": "execute-murakumo-cell",
-      "description": "Evaluate cell gates and, if all attested, plan and execute the cell's effects.",
+      "description": "Attempt to execute a Murakumo cell; blocked if any required gate is unattested.",
       "displayName": "Execute Murakumo Cell",
       "operations": [
         {
@@ -363,12 +408,21 @@
         }
       ],
       "parameters": {
-        "cellName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellName",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cellIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CellIndex",
           "required": true,
           "typeClasses": []
         },
@@ -379,6 +433,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectsPlanned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EffectsPlanned",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -432,15 +495,15 @@
           },
           "description": "",
           "displayName": "GateCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "gatesAttested": {
+        "gatesSatisfied": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "GatesAttested",
+          "displayName": "GatesSatisfied",
           "required": false,
           "typeClasses": []
         },
@@ -479,6 +542,15 @@
             }
           }
         },
+        "lastExecutedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastExecutedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "murakumoNode": {
           "dataType": {
             "type": "string"
@@ -488,22 +560,22 @@
           "required": true,
           "typeClasses": []
         },
-        "plannedEffects": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PlannedEffects",
-          "required": false,
-          "typeClasses": []
-        },
-        "shoshoCollection": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShoshoCollection",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +602,7 @@
     },
     "register-seafarer": {
       "apiName": "register-seafarer",
-      "description": "Create or update a seafarer registry entry with identity, rank, and certification references.",
+      "description": "Enroll a new seafarer into the registry with identity, rank, and home port details.",
       "displayName": "Register Seafarer",
       "operations": [
         {
@@ -539,12 +611,21 @@
         }
       ],
       "parameters": {
-        "activeVesselId": {
+        "activeDuty": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActiveDuty",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActiveVesselId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -564,6 +645,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "enrollmentDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnrollmentDate",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -602,12 +692,12 @@
             }
           }
         },
-        "fullShimei": {
+        "fullLegalName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FullShimei",
+          "displayName": "FullLegalName",
           "required": true,
           "typeClasses": []
         },
@@ -646,39 +736,48 @@
             }
           }
         },
-        "kaiinKubetsu": {
+        "homePort": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KaiinKubetsu",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "HomePort",
           "required": false,
           "typeClasses": []
         },
-        "shusshinKuni": {
+        "nationalityCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShusshinKuni",
+          "displayName": "NationalityCode",
           "required": true,
           "typeClasses": []
         },
-        "torokushaBango": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TorokushaBango",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rank": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Rank",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +805,7 @@
     },
     "schedule-crew-change": {
       "apiName": "schedule-crew-change",
-      "description": "Create or modify a crew-change schedule entry with port, timing, and personnel counts.",
+      "description": "Create a new crew-change schedule linking outgoing and incoming seafarers to a vessel and port.",
       "displayName": "Schedule Crew Change",
       "operations": [
         {
@@ -715,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -722,6 +830,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "crewCountIncoming": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CrewCountIncoming",
+          "required": false,
+          "typeClasses": []
+        },
+        "crewCountOutgoing": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CrewCountOutgoing",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -769,15 +895,6 @@
             }
           }
         },
-        "funeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FuneId",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -813,40 +930,49 @@
             }
           }
         },
-        "kakuninStatus": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "KakuninStatus",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "koukaiMachi": {
+        "portOfChange": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "KoukaiMachi",
+          "displayName": "PortOfChange",
           "required": true,
           "typeClasses": []
         },
-        "koukaiShutsugou": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "KoukaiShutsugou",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "scheduleStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScheduleStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledDate",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -867,13 +993,13 @@
           "required": true,
           "typeClasses": []
         },
-        "yoteiKaisuu": {
+        "vesselImoNumber": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "YoteiKaisuu",
-          "required": false,
+          "displayName": "VesselImoNumber",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -882,7 +1008,7 @@
     },
     "verify-stcw-expiry": {
       "apiName": "verify-stcw-expiry",
-      "description": "Check certificate validity against current date and flag any approaching or past expiry.",
+      "description": "Check whether a certificate is expired or approaching expiry and flag for renewal.",
       "displayName": "Verify STCW Expiry",
       "operations": [
         {
@@ -891,6 +1017,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificateNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertificateNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "competencyLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CompetencyLevel",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -945,6 +1098,15 @@
             }
           }
         },
+        "expiryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiryDate",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -980,58 +1142,49 @@
             }
           }
         },
-        "hasseiKaijo": {
+        "issueDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "HasseiKaijo",
+          "displayName": "IssueDate",
           "required": true,
           "typeClasses": []
         },
-        "seafarerId": {
+        "issuingAuthority": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeafarerId",
+          "displayName": "IssuingAuthority",
           "required": false,
           "typeClasses": []
         },
-        "shikoKigen": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ShikoKigen",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "shoShuBango": {
+        "renewalRequired": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ShoShuBango",
-          "required": true,
-          "typeClasses": []
-        },
-        "shusshinKuni": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ShusshinKuni",
+          "displayName": "RenewalRequired",
           "required": false,
           "typeClasses": []
         },
-        "stcwShuRui": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StcwShuRui",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1059,117 +1212,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-crew under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CrewChangeSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1323,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "crewChanges",
-          "cardinality": "MANY",
-          "displayName": "crewChanges",
-          "linkTypeRid": "ri.CrewChangeSchedule.crew-change-for-vessel.VesselManifest",
+          "apiName": "manifest",
+          "cardinality": "ONE",
+          "displayName": "manifest",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VesselManifest.manifest-schedules-change.CrewChangeSchedule",
           "objectTypeApiName": "VesselManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "assignedSeafarers",
+          "cardinality": "MANY",
+          "displayName": "assignedSeafarers",
+          "linkTypeRid": "ri.CrewChangeSchedule.schedule-assigns-seafarer.SeafarerRegistry",
+          "objectTypeApiName": "SeafarerRegistry",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1344,7 @@
         "aliases": [],
         "apiName": "CrewChangeSchedule",
         "datasources": [],
-        "description": "Scheduled crew rotation or vessel change event with timing, port, and personnel assignments.",
+        "description": "Scheduled crew-change plan coordinating seafarer rotations between vessels and ports.",
         "displayName": "Crew Change Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1200,12 +1354,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CrewChangeSchedule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CrewChangeSchedule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crewCountIncoming": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CrewCountIncoming",
+            "rid": "ri.CrewChangeSchedule.crewCountIncoming",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crewCountOutgoing": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CrewCountOutgoing",
+            "rid": "ri.CrewChangeSchedule.crewCountOutgoing",
             "status": {
               "type": "active"
             },
@@ -1248,18 +1438,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "funeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FuneId",
-            "rid": "ri.CrewChangeSchedule.funeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1272,48 +1450,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kakuninStatus": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "KakuninStatus",
-            "rid": "ri.CrewChangeSchedule.kakuninStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CrewChangeSchedule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "koukaiMachi": {
+          "portOfChange": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "KoukaiMachi",
-            "rid": "ri.CrewChangeSchedule.koukaiMachi",
+            "displayName": "PortOfChange",
+            "rid": "ri.CrewChangeSchedule.portOfChange",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "koukaiShutsugou": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "KoukaiShutsugou",
-            "rid": "ri.CrewChangeSchedule.koukaiShutsugou",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CrewChangeSchedule.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "scheduleStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScheduleStatus",
+            "rid": "ri.CrewChangeSchedule.scheduleStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CrewChangeSchedule.lastUpdated",
+            "displayName": "ScheduledDate",
+            "rid": "ri.CrewChangeSchedule.scheduledDate",
             "status": {
               "type": "active"
             },
@@ -1344,12 +1534,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "yoteiKaisuu": {
+          "vesselImoNumber": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "YoteiKaisuu",
-            "rid": "ri.CrewChangeSchedule.yoteiKaisuu",
+            "displayName": "VesselImoNumber",
+            "rid": "ri.CrewChangeSchedule.vesselImoNumber",
             "status": {
               "type": "active"
             },
@@ -1366,28 +1556,19 @@
     "MurakumoCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "gatedEvidence",
-          "cardinality": "MANY",
-          "displayName": "gatedEvidence",
-          "linkTypeRid": "ri.MurakumoCell.murakumo-cell-gates-safe-manning.SafeManningEvidence",
-          "objectTypeApiName": "SafeManningEvidence",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "MurakumoCell",
         "datasources": [],
-        "description": "Executable boundary cell in the murakumo node graph that declares collections, gates, and planned effects.",
+        "description": "Executable boundary cell in the Murakumo runtime that declares collections, gates, and effects for crew operations.",
         "displayName": "Murakumo Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1397,12 +1578,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellName",
-            "rid": "ri.MurakumoCell.cellName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CellIndex",
+            "rid": "ri.MurakumoCell.cellIndex",
             "status": {
               "type": "active"
             },
@@ -1415,6 +1608,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MurakumoCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectsPlanned": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EffectsPlanned",
+            "rid": "ri.MurakumoCell.effectsPlanned",
             "status": {
               "type": "active"
             },
@@ -1469,12 +1674,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gatesAttested": {
+          "gatesSatisfied": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "GatesAttested",
-            "rid": "ri.MurakumoCell.gatesAttested",
+            "displayName": "GatesSatisfied",
+            "rid": "ri.MurakumoCell.gatesSatisfied",
             "status": {
               "type": "active"
             },
@@ -1493,6 +1698,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastExecutedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastExecutedAt",
+            "rid": "ri.MurakumoCell.lastExecutedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "murakumoNode": {
             "dataType": {
               "type": "string"
@@ -1505,24 +1722,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedEffects": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "PlannedEffects",
-            "rid": "ri.MurakumoCell.plannedEffects",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shoshoCollection": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShoshoCollection",
-            "rid": "ri.MurakumoCell.shoshoCollection",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1563,7 +1780,7 @@
     "SafeManningEvidence": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1572,21 +1789,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "vesselManifest",
+          "apiName": "evidence",
           "cardinality": "ONE",
-          "displayName": "vesselManifest",
+          "displayName": "evidence",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VesselManifest.vessel-has-safe-manning.SafeManningEvidence",
-          "objectTypeApiName": "VesselManifest",
+          "linkTypeRid": "ri.StcwCertificate.certificate-supports-evidence.SafeManningEvidence",
+          "objectTypeApiName": "StcwCertificate",
           "status": "ACTIVE"
         },
         {
-          "apiName": "gatingCell",
-          "cardinality": "ONE",
-          "displayName": "gatingCell",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MurakumoCell.murakumo-cell-gates-safe-manning.SafeManningEvidence",
-          "objectTypeApiName": "MurakumoCell",
+          "apiName": "coveredManifests",
+          "cardinality": "MANY",
+          "displayName": "coveredManifests",
+          "linkTypeRid": "ri.SafeManningEvidence.evidence-covers-manifest.VesselManifest",
+          "objectTypeApiName": "VesselManifest",
           "status": "ACTIVE"
         }
       ],
@@ -1594,7 +1810,7 @@
         "aliases": [],
         "apiName": "SafeManningEvidence",
         "datasources": [],
-        "description": "Evidence record demonstrating compliance with safe-manning requirements for a vessel at a given point in time.",
+        "description": "Evidence artifact attesting that a vessel meets safe-manning requirements for a given voyage.",
         "displayName": "Safe Manning Evidence",
         "icon": {
           "color": "#2D72D2",
@@ -1604,6 +1820,54 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actualCrewCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActualCrewCount",
+            "rid": "ri.SafeManningEvidence.actualCrewCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "attestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AttestedAt",
+            "rid": "ri.SafeManningEvidence.attestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafeManningEvidence.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Compliant",
+            "rid": "ri.SafeManningEvidence.compliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1652,30 +1916,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "funeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FuneId",
-            "rid": "ri.SafeManningEvidence.funeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "gokakuStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "GokakuStatus",
-            "rid": "ri.SafeManningEvidence.gokakuStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1688,48 +1928,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastUpdated",
-            "rid": "ri.SafeManningEvidence.lastUpdated",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shomeiBiki": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ShomeiBiki",
-            "rid": "ri.SafeManningEvidence.shomeiBiki",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shomeiKaisai": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShomeiKaisai",
-            "rid": "ri.SafeManningEvidence.shomeiKaisai",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shouSaishaShu": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShouSaishaShu",
-            "rid": "ri.SafeManningEvidence.shouSaishaShu",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafeManningEvidence.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafeManningEvidence.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiredCrewCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RequiredCrewCount",
+            "rid": "ri.SafeManningEvidence.requiredCrewCount",
             "status": {
               "type": "active"
             },
@@ -1759,6 +1987,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.SafeManningEvidence.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SafeManningEvidence",
@@ -1770,7 +2010,7 @@
     "SeafarerRegistry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1787,11 +2027,30 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "voyageAssignments",
-          "cardinality": "MANY",
-          "displayName": "voyageAssignments",
-          "linkTypeRid": "ri.SeafarerRegistry.seafarer-assigned-to-voyage.VesselManifest",
-          "objectTypeApiName": "VesselManifest",
+          "apiName": "schedule",
+          "cardinality": "ONE",
+          "displayName": "schedule",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CrewChangeSchedule.schedule-assigns-seafarer.SeafarerRegistry",
+          "objectTypeApiName": "CrewChangeSchedule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.maritime-crew-operations-to-repository-anchor.SeafarerRegistry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.maritime-crew-operations-to-canonical-parent.SeafarerRegistry",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1799,7 +2058,7 @@
         "aliases": [],
         "apiName": "SeafarerRegistry",
         "datasources": [],
-        "description": "Canonical record of a registered seafarer including identity, rank, and active vessel assignments.",
+        "description": "Canonical record of a registered seafarer including identity, rank, and home port.",
         "displayName": "Seafarer Registry",
         "icon": {
           "color": "#2D72D2",
@@ -1809,12 +2068,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeVesselId": {
+          "activeDuty": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActiveDuty",
+            "rid": "ri.SeafarerRegistry.activeDuty",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActiveVesselId",
-            "rid": "ri.SeafarerRegistry.activeVesselId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeafarerRegistry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1845,6 +2116,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "enrollmentDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnrollmentDate",
+            "rid": "ri.SeafarerRegistry.enrollmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1869,12 +2152,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fullShimei": {
+          "fullLegalName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FullShimei",
-            "rid": "ri.SeafarerRegistry.fullShimei",
+            "displayName": "FullLegalName",
+            "rid": "ri.SeafarerRegistry.fullLegalName",
             "status": {
               "type": "active"
             },
@@ -1893,48 +2176,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kaiinKubetsu": {
+          "homePort": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KaiinKubetsu",
-            "rid": "ri.SeafarerRegistry.kaiinKubetsu",
+            "displayName": "HomePort",
+            "rid": "ri.SeafarerRegistry.homePort",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "nationalityCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.SeafarerRegistry.lastUpdated",
+            "displayName": "NationalityCode",
+            "rid": "ri.SeafarerRegistry.nationalityCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shusshinKuni": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShusshinKuni",
-            "rid": "ri.SeafarerRegistry.shusshinKuni",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeafarerRegistry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "torokushaBango": {
+          "rank": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TorokushaBango",
-            "rid": "ri.SeafarerRegistry.torokushaBango",
+            "displayName": "Rank",
+            "rid": "ri.SeafarerRegistry.rank",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeafarerRegistry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1975,7 +2270,7 @@
     "StcwCertificate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1991,13 +2286,21 @@
           "linkTypeRid": "ri.SeafarerRegistry.seafarer-holds-certificate.StcwCertificate",
           "objectTypeApiName": "SeafarerRegistry",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportingCertificates",
+          "cardinality": "MANY",
+          "displayName": "supportingCertificates",
+          "linkTypeRid": "ri.StcwCertificate.certificate-supports-evidence.SafeManningEvidence",
+          "objectTypeApiName": "SafeManningEvidence",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "StcwCertificate",
         "datasources": [],
-        "description": "Record of a seafarer's STCW competency certificate with validity tracking and expiry gates.",
+        "description": "STCW (Standards of Training, Certification and Watchkeeping) certificate issued to a seafarer.",
         "displayName": "STCW Certificate",
         "icon": {
           "color": "#2D72D2",
@@ -2007,6 +2310,42 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StcwCertificate.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificateNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CertificateNumber",
+            "rid": "ri.StcwCertificate.certificateNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "competencyLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompetencyLevel",
+            "rid": "ri.StcwCertificate.competencyLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2055,6 +2394,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expiryDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiryDate",
+            "rid": "ri.StcwCertificate.expiryDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2067,72 +2418,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasseiKaijo": {
+          "issueDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "HasseiKaijo",
-            "rid": "ri.StcwCertificate.hasseiKaijo",
+            "displayName": "IssueDate",
+            "rid": "ri.StcwCertificate.issueDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seafarerId": {
+          "issuingAuthority": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeafarerId",
-            "rid": "ri.StcwCertificate.seafarerId",
+            "displayName": "IssuingAuthority",
+            "rid": "ri.StcwCertificate.issuingAuthority",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shikoKigen": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShikoKigen",
-            "rid": "ri.StcwCertificate.shikoKigen",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shoShuBango": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShoShuBango",
-            "rid": "ri.StcwCertificate.shoShuBango",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StcwCertificate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shusshinKuni": {
+          "renewalRequired": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ShusshinKuni",
-            "rid": "ri.StcwCertificate.shusshinKuni",
+            "displayName": "RenewalRequired",
+            "rid": "ri.StcwCertificate.renewalRequired",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stcwShuRui": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StcwShuRui",
-            "rid": "ri.StcwCertificate.stcwShuRui",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StcwCertificate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2173,7 +2512,7 @@
     "VesselManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2182,29 +2521,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "safeManningRecords",
-          "cardinality": "MANY",
-          "displayName": "safeManningRecords",
-          "linkTypeRid": "ri.VesselManifest.vessel-has-safe-manning.SafeManningEvidence",
+          "apiName": "evidence",
+          "cardinality": "ONE",
+          "displayName": "evidence",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SafeManningEvidence.evidence-covers-manifest.VesselManifest",
           "objectTypeApiName": "SafeManningEvidence",
           "status": "ACTIVE"
         },
         {
-          "apiName": "vessel",
-          "cardinality": "ONE",
-          "displayName": "vessel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CrewChangeSchedule.crew-change-for-vessel.VesselManifest",
+          "apiName": "schedules",
+          "cardinality": "MANY",
+          "displayName": "schedules",
+          "linkTypeRid": "ri.VesselManifest.manifest-schedules-change.CrewChangeSchedule",
           "objectTypeApiName": "CrewChangeSchedule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "seafarer",
-          "cardinality": "ONE",
-          "displayName": "seafarer",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SeafarerRegistry.seafarer-assigned-to-voyage.VesselManifest",
-          "objectTypeApiName": "SeafarerRegistry",
           "status": "ACTIVE"
         }
       ],
@@ -2212,7 +2542,7 @@
         "aliases": [],
         "apiName": "VesselManifest",
         "datasources": [],
-        "description": "Cargo or personnel manifest record associated with a vessel voyage or port call.",
+        "description": "Manifest record for a vessel voyage including cargo, crew complement, and regulatory status.",
         "displayName": "Vessel Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -2222,12 +2552,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VesselManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.VesselManifest.closedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.VesselManifest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "departurePort": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeparturePort",
+            "rid": "ri.VesselManifest.departurePort",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationPort": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationPort",
+            "rid": "ri.VesselManifest.destinationPort",
             "status": {
               "type": "active"
             },
@@ -2270,18 +2648,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "funeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FuneId",
-            "rid": "ri.VesselManifest.funeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2294,48 +2660,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "saiinSuu": {
+          "manifestClosed": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "SaiinSuu",
-            "rid": "ri.VesselManifest.saiinSuu",
+            "displayName": "ManifestClosed",
+            "rid": "ri.VesselManifest.manifestClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shakkoKaitou": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShakkoKaitou",
-            "rid": "ri.VesselManifest.shakkoKaitou",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shomeiKubun": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShomeiKubun",
-            "rid": "ri.VesselManifest.shomeiKubun",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VesselManifest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shukkoKaijo": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ShukkoKaijo",
-            "rid": "ri.VesselManifest.shukkoKaijo",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VesselManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2366,12 +2720,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "voyageId": {
+          "vesselImoNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VoyageId",
-            "rid": "ri.VesselManifest.voyageId",
+            "displayName": "VesselImoNumber",
+            "rid": "ri.VesselManifest.vesselImoNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageNumber",
+            "rid": "ri.VesselManifest.voyageNumber",
             "status": {
               "type": "active"
             },
@@ -2384,54 +2750,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "maritimeCrewOperationsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "maritimeCrewOperationsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.maritime-crew-operations-to-repository-anchor.SeafarerRegistry",
+          "objectTypeApiName": "SeafarerRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "maritimeCrewOperationsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "maritimeCrewOperationsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.maritime-crew-operations-to-canonical-parent.SeafarerRegistry",
+          "objectTypeApiName": "SeafarerRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCrew",
-    "description": "Ontology for seafarer registries, STCW certificate management, safe-manning evidence, and crew-change scheduling within the Cloud Itonami maritime-operations actor.",
+    "description": "Governed ontology for seafarer registries, STCW certificate tracking, safe-manning evidence, vessel manifests, and crew-change scheduling within the Cloud Itonami maritime-operations actor.",
     "displayName": "Crew & STCW Operations Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-crew-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,6 +11,30 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestSafeManning {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actualCrewCount: {
+      displayName: 'ActualCrewCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    attestedAt: {
+      displayName: 'AttestedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compliant: {
+      displayName: 'Compliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,47 +59,29 @@ export namespace attestSafeManning {
       nullable: false;
       type: 'string';
     };
-    funeId: {
-      displayName: 'FuneId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gokakuStatus: {
-      displayName: 'GokakuStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    shomeiBiki: {
-      displayName: 'ShomeiBiki';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    shomeiKaisai: {
-      displayName: 'ShomeiKaisai';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    shouSaishaShu: {
-      displayName: 'ShouSaishaShu';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiredCrewCount: {
+      displayName: 'RequiredCrewCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,12 +95,26 @@ export namespace attestSafeManning {
       nullable: false;
       type: 'string';
     };
+    voyageId: {
+      displayName: 'VoyageId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Record or update safe-manning evidence for a vessel, validating gate requirements.
+   * Create or update safe-manning evidence for a voyage, validating crew count against requirements.
    */
   export interface Params {
+    readonly actualCrewCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,29 +123,25 @@ export namespace attestSafeManning {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly funeId: ActionParam.PrimitiveType<'string'>;
-
-    readonly gokakuStatus?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shomeiBiki: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shomeiKaisai: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly shouSaishaShu?: ActionParam.PrimitiveType<'string'> | null;
+    readonly requiredCrewCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly voyageId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record or update safe-manning evidence for a vessel, validating gate requirements.
+     * Create or update safe-manning evidence for a voyage, validating crew count against requirements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestSafeManning.Params,
@@ -140,30 +156,32 @@ export namespace attestSafeManning {
 }
 
 /**
- * Record or update safe-manning evidence for a vessel, validating gate requirements.
+ * Create or update safe-manning evidence for a voyage, validating crew count against requirements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} actualCrewCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [compliant]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} funeId
- * @param {ActionParam.PrimitiveType<"boolean">} [gokakuStatus]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"integer">} shomeiBiki
- * @param {ActionParam.PrimitiveType<"timestamp">} shomeiKaisai
- * @param {ActionParam.PrimitiveType<"string">} [shouSaishaShu]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} requiredCrewCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} voyageId
  */
 export interface attestSafeManning extends ActionDefinition<attestSafeManning.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestSafeManning';
-    description: 'Record or update safe-manning evidence for a vessel, validating gate requirements.';
+    description: 'Create or update safe-manning evidence for a voyage, validating crew count against requirements.';
     displayName: 'Attest Safe Manning';
     modifiedEntities: {
       SafeManningEvidence: {
