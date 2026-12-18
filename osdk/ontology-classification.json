@@ -1,0 +1,20 @@
+{
+  "schema": "itonami-repo-ontology-classification.v1",
+  "repo": "cloud-itonami/app-itonami-crew",
+  "category": "product",
+  "status": "hypothesis",
+  "operation": "keep",
+  "reason": "fleet-product",
+  "deterministic": false,
+  "codebookSha256": null,
+  "codebookNodes": [],
+  "itonamiClassRefs": [],
+  "canonicalClassRef": null,
+  "governanceCore": {
+    "repo": "com-junkawasaki/west-manifest",
+    "commit": "a209aca57a39cbeaf34c75a5363b994eaca6c842",
+    "interface": "gov/DomainGovernedArtifact"
+  },
+  "recordSha256": "81e6d5c76042f2aa08e242b9abd9ceaecf4783ab6825601d8764ac6fb66d7215",
+  "authority": "assessment-only"
+}
